@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>ПДД Казахстан: экзамен и билеты</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <button id="exit" class="plain" hidden>Выйти</button>
+  <strong id="name">ПДД Казахстан</strong>
+  <span id="pos" hidden></span>
+  <fieldset class="lang" id="lang"><legend>Язык вопросов</legend>
+    <label><input type="radio" name="lang" value="ru"><span>Рус</span></label>
+    <label><input type="radio" name="lang" value="kk"><span lang="kk">Қаз</span></label>
+  </fieldset>
+  <button id="theme" type="button"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="moon" d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z"/><g class="sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></g></svg></button>
+  <span id="timer" role="timer" aria-label="Осталось времени" hidden></span>
+  <button id="end" class="pill red" hidden>Завершить</button>
+  <i id="bar" hidden></i>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <h1>Экзамен по ПДД.<br>Подготовьтесь дома.</h1>
+    <p>40 вопросов, 40 минут, 32 верных ответа для сдачи.</p>
+    <div class="cta"><button class="pill" data-go="exam" disabled>Начать экзамен</button><button class="plain" data-go="learn" disabled>Начать обучение</button></div>
+    <p id="load" role="status">Загружаю вопросы…</p>
+    <div id="car"></div>
+  </section>
+
+  <div id="rest" hidden>
+    <section class="tiles">
+      <button class="tile wide" data-go="learn">
+        <span class="txt"><b>Обучение</b><span>Выберите ответ, и он сразу станет зелёным или красным. Верный вариант и объяснение появятся тут же.</span></span>
+        <img src="img/clip.jpg" alt="" width="1680" height="720">
+      </button>
+      <button class="tile" data-go="cards">
+        <span class="txt"><b>Заучивание</b><span id="m-cards"></span></span>
+        <span class="deck" aria-hidden="true"><i></i><i></i><i><em></em></i></span>
+      </button>
+      <button class="tile" data-go="wrong" id="wrong">
+        <span class="txt"><b>Ошибки</b><span id="m-wrong"></span></span>
+        <span class="big" id="n-wrong" aria-hidden="true"></span>
+      </button>
+    </section>
+    <section aria-labelledby="h-t"><h2 id="h-t" tabindex="-1">Билеты</h2><p class="sub" id="count"></p><div id="tickets"></div></section>
+    <section aria-labelledby="h-p"><h2 id="h-p">Темы</h2><div id="topics"></div></section>
+    <section aria-labelledby="h-e" id="s-exams" hidden><h2 id="h-e">Ваши экзамены</h2><div id="exams"></div></section>
+    <footer>
+      <p>Вопросы, ответы и схемы взяты из открытой базы <a href="https://github.com/AbzX12206/pdd-kz-questions" target="_blank" rel="noopener">pdd-kz-questions</a> (© pdd-kz-questions contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru" target="_blank" rel="noopener">CC BY-SA 4.0</a>). Она составлена по правилам в редакции от 3 ноября 2026 года. Русский текст: перевод части этой базы, на тех же условиях. Это не официальная база СпецЦОНа, на экзамене формулировки могут отличаться.</p>
+      <p>3D-ролики построены по данным схем и знаков из той же базы, улица вокруг условная. Дома: <a href="https://mint.gg/free-cc0-3d-models" target="_blank" rel="noopener">Mint</a>, CC0. Небо, асфальт, брусчатка и трава: <a href="https://polyhaven.com" target="_blank" rel="noopener">Poly Haven</a>, CC0. Деревья: <a href="https://github.com/dgreenheck/ez-tree" target="_blank" rel="noopener">EZ-Tree</a>, MIT. Люди: <a href="https://github.com/microsoft/Microsoft-Rocketbox" target="_blank" rel="noopener">Microsoft Rocketbox</a>, MIT. Мотоцикл, остановка и барьер: Mint, CC0. Модели машин, автобуса и трамвая: Michael van Bonn, <a href="https://3dcity.live" target="_blank" rel="noopener">3dcity.live</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.ru" target="_blank" rel="noopener">CC BY 4.0</a>, перекрашены и сжаты. Автомобиль на главной: <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept" target="_blank" rel="noopener">Car Concept</a>, Khronos Group, CC BY 4.0, сжат.</p>
+      <button class="plain danger" id="reset">Стереть мой прогресс</button>
+    </footer>
+  </div>
+</main>
+
+<main id="quiz" hidden>
+  <div id="body"></div>
+  <aside id="side" aria-label="Номера вопросов"><h2>Вопросы</h2><div id="grid"></div></aside>
+  <div id="acts"></div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlg-h"><h2 id="dlg-h"></h2><p id="dlg-p"></p><div class="row"><button class="pill gray" id="dlg-no"></button><button class="pill" id="dlg-yes"></button></div></dialog>
+<noscript>Для тренажёра нужен JavaScript.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
